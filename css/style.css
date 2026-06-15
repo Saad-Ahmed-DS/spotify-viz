@@ -1,0 +1,266 @@
+/* =========================================================
+   SpotifyViz — DSC327 Project Stylesheet
+   Dark dashboard aesthetic with green accent
+   ========================================================= */
+
+:root {
+  --bg-base:    #0d0d0d;
+  --bg-surface: #181818;
+  --bg-card:    #1e1e1e;
+  --bg-hover:   #2a2a2a;
+  --green:      #1db954;
+  --green-dim:  #158a3e;
+  --purple:     #7c6af7;
+  --orange:     #f7874a;
+  --pink:       #e85d75;
+  --text-1:     #ffffff;
+  --text-2:     #b3b3b3;
+  --text-3:     #6a6a6a;
+  --border:     #2c2c2c;
+  --radius:     12px;
+  --font-main:  'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'Consolas', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-1);
+  font-family: var(--font-main);
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+/* ── LOADING ──────────────────────────────────────────── */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  transition: opacity .4s;
+}
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.loader-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 60px;
+  text-align: center;
+}
+.pulse-ring {
+  width: 60px; height: 60px;
+  border: 3px solid var(--green);
+  border-top-color: transparent;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.loader-sub   { color: var(--text-2); font-size: 13px; }
+.loader-sub code { color: var(--green); font-family: var(--font-mono); }
+
+/* ── HEADER ───────────────────────────────────────────── */
+.site-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1600px; margin: 0 auto;
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.logo-block { display: flex; align-items: center; gap: 12px; }
+.logo-icon  { font-size: 28px; }
+.site-title { font-size: 22px; font-weight: 700; letter-spacing: -.5px; }
+.site-sub   { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+
+.header-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 80px;
+}
+.stat-val { font-size: 18px; font-weight: 700; color: var(--green); line-height: 1; }
+.stat-lbl { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+/* ── CONTROL BAR ──────────────────────────────────────── */
+.control-bar {
+  max-width: 1600px; margin: 20px auto 0;
+  padding: 14px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.ctrl-group {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-2);
+}
+.ctrl-group label { white-space: nowrap; }
+.ctrl-group select, .ctrl-group input[type=range] {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ctrl-group select:focus { outline: 1px solid var(--green); }
+.range-val { font-weight: 700; color: var(--green); min-width: 24px; }
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer; font-size: 13px;
+  transition: border-color .2s, color .2s;
+}
+.btn-reset:hover { border-color: var(--green); color: var(--green); }
+
+.filter-count { color: var(--green); font-size: 13px; font-weight: 600; margin-left: auto; }
+
+/* ── DASHBOARD GRID ───────────────────────────────────── */
+.dashboard {
+  max-width: 1600px; margin: 20px auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.card--wide { grid-column: span 2; }
+.card--full { grid-column: 1 / -1; }
+
+.card-header { margin-bottom: 16px; }
+.card-header h2 { font-size: 16px; font-weight: 700; }
+.card-desc { color: var(--text-2); font-size: 12px; margin-top: 4px; }
+
+.axis-selects {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;
+}
+.axis-selects label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-2);
+}
+.axis-selects select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px; cursor: pointer;
+}
+
+.chart-area { flex: 1; min-height: 280px; position: relative; }
+.chart-area svg { width: 100%; height: 100%; display: block; }
+
+/* ── TOOLTIP ──────────────────────────────────────────── */
+.tooltip {
+  position: fixed;
+  background: var(--bg-surface);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  padding: 10px 14px;
+  pointer-events: none;
+  font-size: 12px;
+  max-width: 220px;
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(0,0,0,.5);
+  line-height: 1.6;
+  transition: opacity .15s;
+}
+.tooltip strong { color: var(--green); display: block; margin-bottom: 4px; }
+
+/* ── TABLE ────────────────────────────────────────────── */
+.search-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  width: 280px;
+  margin-top: 8px;
+}
+.search-box:focus { outline: 1px solid var(--green); }
+
+.table-wrap { overflow-x: auto; margin-top: 12px; max-height: 360px; overflow-y: auto; }
+.data-table  { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  background: var(--bg-surface);
+  color: var(--text-2);
+  padding: 8px 12px;
+  text-align: left;
+  position: sticky; top: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.data-table th:hover { color: var(--green); }
+.data-table th.sort-asc::after  { content: ' ▲'; color: var(--green); }
+.data-table th.sort-desc::after { content: ' ▼'; color: var(--green); }
+.data-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.data-table tr:hover td { background: var(--bg-hover); color: var(--text-1); }
+.data-table .pop-bar {
+  display: inline-block;
+  height: 6px; border-radius: 3px;
+  background: var(--green);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* ── D3 ELEMENTS ──────────────────────────────────────── */
+.axis path, .axis line { stroke: var(--border); }
+.axis text { fill: var(--text-2); font-size: 11px; }
+
+.grid line { stroke: var(--border); stroke-opacity: .5; }
+.grid path { stroke: none; }
+
+.dot { stroke: rgba(0,0,0,.3); stroke-width: .5px; cursor: pointer; transition: r .1s; }
+.dot:hover { stroke: #fff; stroke-width: 1.5px; }
+
+.bar { cursor: pointer; transition: fill .2s; }
+.bar:hover { opacity: .85; }
+.bar.active { stroke: var(--green); stroke-width: 2px; }
+
+.radar-area { fill-opacity: .2; }
+.radar-stroke { fill: none; stroke-width: 2px; }
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .dashboard { grid-template-columns: repeat(2, 1fr); }
+  .card--wide { grid-column: span 2; }
+}
+@media (max-width: 700px) {
+  .dashboard { grid-template-columns: 1fr; }
+  .card--wide, .card--full { grid-column: span 1; }
+}

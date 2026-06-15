@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Tracks — DSC327 Visualization Lab</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- D3.js v7 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <!-- ── HEADER ────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-icon">🎵</span>
+        <div>
+          <h1 class="site-title">SpotifyViz</h1>
+          <p class="site-sub">DSC327 · Interactive Data Visualization Lab</p>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="stat-pill"><span class="stat-val" id="totalTracks">—</span><span class="stat-lbl">Tracks</span></div>
+        <div class="stat-pill"><span class="stat-val" id="totalArtists">—</span><span class="stat-lbl">Artists</span></div>
+        <div class="stat-pill"><span class="stat-val" id="totalGenres">—</span><span class="stat-lbl">Genres</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── LOADING OVERLAY ──────────────────────────────────── -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loader-card">
+      <div class="pulse-ring"></div>
+      <p class="loader-text">Loading dataset…</p>
+      <p class="loader-sub">Parsing <code>spotify-tracks-dataset-detailed.csv</code></p>
+    </div>
+  </div>
+
+  <!-- ── CONTROL BAR ───────────────────────────────────────── -->
+  <section class="control-bar">
+    <div class="ctrl-group">
+      <label>Genre</label>
+      <select id="genreFilter"><option value="all">All Genres</option></select>
+    </div>
+    <div class="ctrl-group">
+      <label>Popularity ≥</label>
+      <input type="range" id="popularitySlider" min="0" max="100" value="0" />
+      <span id="popularityVal" class="range-val">0</span>
+    </div>
+    <div class="ctrl-group">
+      <label>Explicit</label>
+      <select id="explicitFilter">
+        <option value="all">All</option>
+        <option value="false">Clean</option>
+        <option value="true">Explicit</option>
+      </select>
+    </div>
+    <button id="resetBtn" class="btn-reset">↺ Reset Filters</button>
+    <span class="filter-count" id="filterCount"></span>
+  </section>
+
+  <!-- ── MAIN GRID ─────────────────────────────────────────── -->
+  <main class="dashboard">
+
+    <!-- Row 1 -->
+    <div class="card card--wide" id="card-scatter">
+      <div class="card-header">
+        <h2>Energy vs. Danceability</h2>
+        <p class="card-desc">Each point is a track — hover for details, brush to select</p>
+        <div class="axis-selects">
+          <label>X-axis <select id="xAxisSel"></select></label>
+          <label>Y-axis <select id="yAxisSel"></select></label>
+          <label>Color by <select id="colorSel">
+            <option value="genre">Genre</option>
+            <option value="popularity">Popularity</option>
+          </select></label>
+        </div>
+      </div>
+      <div id="scatterChart" class="chart-area"></div>
+    </div>
+
+    <div class="card" id="card-genre">
+      <div class="card-header">
+        <h2>Tracks by Genre</h2>
+        <p class="card-desc">Click a bar to filter all views</p>
+      </div>
+      <div id="genreBar" class="chart-area"></div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="card" id="card-radar">
+      <div class="card-header">
+        <h2>Audio Feature Radar</h2>
+        <p class="card-desc">Average audio profile of selected genre</p>
+      </div>
+      <div id="radarChart" class="chart-area"></div>
+    </div>
+
+    <div class="card" id="card-hist">
+      <div class="card-header">
+        <h2>Popularity Distribution</h2>
+        <p class="card-desc">Histogram of track popularity scores</p>
+      </div>
+      <div id="histChart" class="chart-area"></div>
+    </div>
+
+    <div class="card" id="card-bubble">
+      <div class="card-header">
+        <h2>Top Artists by Avg. Popularity</h2>
+        <p class="card-desc">Bubble size = track count</p>
+      </div>
+      <div id="bubbleChart" class="chart-area"></div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="card card--wide" id="card-heatmap">
+      <div class="card-header">
+        <h2>Audio Feature Correlations</h2>
+        <p class="card-desc">Heatmap of Pearson correlations between numeric features</p>
+      </div>
+      <div id="heatmapChart" class="chart-area"></div>
+    </div>
+
+    <div class="card" id="card-violin">
+      <div class="card-header">
+        <h2>Tempo by Genre (Top 8)</h2>
+        <p class="card-desc">Distribution spread across genres</p>
+      </div>
+      <div id="violinChart" class="chart-area"></div>
+    </div>
+
+    <!-- Row 4: track table -->
+    <div class="card card--full" id="card-table">
+      <div class="card-header">
+        <h2>Track Explorer</h2>
+        <p class="card-desc">Filtered tracks — click column headers to sort</p>
+        <input type="text" id="searchBox" placeholder="Search by track or artist…" class="search-box" />
+      </div>
+      <div id="trackTable" class="table-wrap"></div>
+    </div>
+
+  </main>
+
+  <!-- ── TOOLTIP ──────────────────────────────────────────── -->
+  <div id="tooltip" class="tooltip" style="opacity:0"></div>
+
+  <!-- ── SCRIPTS ──────────────────────────────────────────── -->
+  <script src="js/utils.js"></script>
+  <script src="js/scatter.js"></script>
+  <script src="js/genreBar.js"></script>
+  <script src="js/radar.js"></script>
+  <script src="js/histogram.js"></script>
+  <script src="js/bubble.js"></script>
+  <script src="js/heatmap.js"></script>
+  <script src="js/violin.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
