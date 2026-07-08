@@ -143,8 +143,5 @@ https://YOUR_USERNAME.github.io/spotify-viz/
 
 ---
 
-## 👥 Group Members
-- Member 1: ___________________________
-- Member 2: ___________________________
 
 **Dataset:** Spotify Tracks Dataset Detailed (18MB, ~100k+ tracks)
