@@ -1,4 +1,4 @@
-# 🎵 SpotifyViz — DSC327 Interactive Visualization Project
+# 🎵 SpotifyViz —Interactive Visualization Project
 
 > **Course:** Data Visualization Techniques (DSC327) | **Class:** BDS 6  
 > **Due:** 17-06-2026 | **Marks:** 50 | **CLO 5**
