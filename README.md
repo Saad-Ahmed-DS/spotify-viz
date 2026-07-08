@@ -1,8 +1,5 @@
 # 🎵 SpotifyViz —Interactive Visualization Project
 
-> **Course:** Data Visualization Techniques (DSC327) | **Class:** BDS 6  
-> **Due:** 17-06-2026 | **Marks:** 50 | **CLO 5**
-
 A fully interactive web-based visualization dashboard built with **D3.js v7**, exploring the Spotify Tracks Dataset with 7 linked, filterable charts.
 
 ---
